@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niveau 3 &mdash; Le Rendez-vous Gourmand</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="game-page">
+
+  <header class="game-header">
+    <button class="back-btn" onclick="window.location.href='index.html'">&larr; Accueil</button>
+    <span class="level-indicator">Defi 3/5</span>
+    <span class="timer" id="timer">00:00</span>
+  </header>
+
+  <section class="game-intro">
+    <h1>Le Rendez-vous Gourmand</h1>
+    <p>
+      L'apres-midi se termine, mais pas notre journee.<br>
+      Un rendez-vous delicieux nous attend quelque part&hellip;<br>
+      Atteins la tuile 8192 pour le decouvrir.
+    </p>
+  </section>
+
+  <main class="game-content" id="game-area">
+
+    <!-- Score bar -->
+    <div class="g2048-score-bar" id="score-bar">
+      <div class="g2048-score-box">
+        <span class="g2048-score-label">Score</span>
+        <span class="g2048-score-value" id="score-display">0</span>
+      </div>
+      <div class="g2048-score-box">
+        <span class="g2048-score-label">Meilleur</span>
+        <span class="g2048-score-value" id="best-display">0</span>
+      </div>
+      <button class="btn-secondary btn-small" id="restart-btn">Recommencer</button>
+    </div>
+
+    <!-- Plateau 4x4 -->
+    <div class="g2048-board" id="board">
+      <div class="g2048-grid-bg" id="grid-bg"></div>
+      <div class="g2048-tiles" id="tiles-container"></div>
+    </div>
+
+    <p class="g2048-hint">Flèches ou swipe pour déplacer les tuiles</p>
+
+    <!-- Message game over -->
+    <div class="game-message" id="game-message" style="display:none;">
+      <p id="message-text"></p>
+      <button class="btn-primary" id="message-btn">Recommencer</button>
+    </div>
+
+  </main>
+
+  <!-- Modal victoire -->
+  <div class="modal-overlay" id="victory-modal">
+    <div class="modal-content">
+      <h2>Deuxieme surprise</h2>
+      <p>Tant mieux que ce soit toi qui joue sinon on serait mort de faim.</p>
+      <hr class="divider">
+      <div class="info-block">
+        <p><strong>CHEZ SOYONNE</strong></p>
+        <p style="margin-top:0.6rem;">📍 Paris</p>
+        <p>🕖 19h00</p>
+        <p style="margin-top:0.4rem;">
+          <a href="https://chez-soyonne.eatbu.com/?lang=fr" target="_blank" rel="noopener">chez-soyonne.eatbu.com</a>
+        </p>
+      </div>
+      <p class="flirty-text">Pour te rappeler ton été... entre 2 prises de risques inconsidérées&hellip;</p>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="window.location.href='level4.html'">Niveau suivant &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/level3.js"></script>
+</body>
+</html>

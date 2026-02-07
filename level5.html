@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niveau 5 &mdash; Le Trésor Cache</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="game-page">
+
+  <header class="game-header">
+    <button class="back-btn" onclick="window.location.href='index.html'">&larr; Accueil</button>
+    <span class="level-indicator">Defi 5/5</span>
+    <span class="timer" id="timer">00:00</span>
+  </header>
+
+  <section class="game-intro">
+    <h1>Le Trésor Caché</h1>
+    <p>
+      La journee touche a sa fin, mais il reste un dernier secret&hellip;<br>
+      Résous ces mots croisés pour réveler où se cache ton cadeau.
+    </p>
+  </section>
+
+  <main class="game-content" id="game-area">
+
+    <!-- Grille de mots croises -->
+    <div class="cw-grid" id="cw-grid"></div>
+
+    <!-- Indices -->
+    <div class="cw-clues">
+      <div class="cw-clue-panel">
+        <h3>Horizontalement</h3>
+        <ol id="clues-across" class="cw-clue-list"></ol>
+      </div>
+      <div class="cw-clue-panel">
+        <h3>Verticalement</h3>
+        <ol id="clues-down" class="cw-clue-list"></ol>
+      </div>
+    </div>
+
+    <!-- Message cache -->
+    <div class="cw-message-section" id="message-section">
+      <p class="cw-message-label">Message caché</p>
+      <div class="cw-message-display" id="message-display"></div>
+    </div>
+
+  </main>
+
+  <!-- Modal victoire -->
+  <div class="modal-overlay" id="victory-modal">
+    <div class="modal-content">
+      <h2>Le dernier secret</h2>
+      <p>Cinq défis, cinq victoires. Trop forte.</p>
+      <hr class="divider">
+      <div class="info-block" style="text-align:center;">
+        <p><strong>L'indice final :</strong></p>
+        <p style="font-size:1.3rem; font-weight:700; color:var(--vert-tres-fonce); margin-top:0.5rem;">
+          AU FOND DU PLACARD A JEUX
+        </p>
+      </div>
+      <p class="flirty-text">Va voir. Quelque chose t'attend la-bas depuis le debut.</p>
+      <p style="margin-top:0.75rem; font-style:italic; color:var(--vert-fonce);">Et reviens me dire ta réaction&hellip;</p>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="window.location.href='index.html'">Retour a l'accueil</button>
+      </div>
+      <p style="margin-top:1.25rem;"><small>Merci d'avoir joué chaton.</small></p>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/level5.js"></script>
+</body>
+</html>

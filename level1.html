@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niveau 1 &mdash; La Rosée du Matin</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="game-page">
+
+  <!-- Header sticky -->
+  <header class="game-header">
+    <button class="back-btn" onclick="window.location.href='index.html'">&larr; Accueil</button>
+    <span class="level-indicator">Defi 1/5</span>
+    <span class="timer" id="timer">00:00</span>
+  </header>
+
+  <!-- Intro -->
+  <section class="game-intro">
+    <h1>Le Mystere de 13h</h1>
+    <p>
+      Notre premiere aventure commence a 13h, quelque part dans Paris.<br>
+      Resous cette grille pour decouvrir ou.<br>
+      Certaines cases cachent un secret&hellip;
+    </p>
+  </section>
+
+  <!-- Contenu du jeu -->
+  <main class="game-content" id="game-area">
+
+    <!-- Etape 1 : Sudoku -->
+    <div class="game-step active" id="step-sudoku">
+      <div class="sudoku-container">
+        <div class="sudoku-grid" id="sudoku-grid"></div>
+        <div class="number-pad" id="number-pad"></div>
+        <div class="verify-section">
+          <button class="btn-primary" id="verify-btn">Verifier ma grille</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Etape 2 : Extraction du mot-cle -->
+    <div class="game-step" id="step-keyword">
+      <div class="step-text">
+        <h2>Des lettres se cachaient dans la grille&hellip;</h2>
+        <p>Elles forment un mot. A toi de le reconstituer.</p>
+      </div>
+      <div class="letters-display" id="letters-display"></div>
+      <div class="keyword-section">
+        <div class="keyword-input-row">
+          <input type="text" id="keyword-input" placeholder="Le mot-cle&hellip;" maxlength="6" autocomplete="off" spellcheck="false">
+          <button class="btn-primary" id="keyword-btn">Valider</button>
+        </div>
+        <p class="keyword-feedback" id="keyword-feedback"></p>
+      </div>
+    </div>
+
+    <!-- Etape 3 : Dechiffrage -->
+    <div class="game-step" id="step-cipher">
+      <div class="step-text">
+        <h2>Un message code a ete intercepte&hellip;</h2>
+        <p>Le mot-clé révèle un chiffre de César. Un dernier clic, et tu sauras tout.</p>
+      </div>
+      <div class="cipher-block">
+        <div class="cipher-label">Message chiffre</div>
+        <div class="cipher-text" id="cipher-text"></div>
+      </div>
+      <div class="decrypt-section">
+        <button class="btn-primary" id="decrypt-btn">Déchiffrer le message</button>
+      </div>
+      <div class="cipher-block" id="plain-block" style="display:none;">
+        <div class="cipher-label">Message déchiffre</div>
+        <div class="plain-text" id="plain-text"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal victoire -->
+  <div class="modal-overlay" id="victory-modal">
+    <div class="modal-content">
+      <h2>Premiere surprise</h2>
+      <p>Bien joué. Notre périple commence ici.</p>
+      <hr class="divider">
+      <div class="info-block">
+        <p><strong>ESCAPE GAME &mdash; RASHOMON</strong></p>
+        <p>&laquo; Le Crime &raquo;</p>
+        <p style="margin-top:0.6rem;">📍 26 Rue Breguet, 75011 Paris</p>
+        <p>🕐 13h00</p>
+        <p style="margin-top:0.4rem;">
+          <a href="https://www.rashomon-escape.com" target="_blank" rel="noopener">rashomon-escape.com</a>
+        </p>
+      </div>
+      <p class="flirty-text">Prepare-toi a resoudre un crime&hellip; avec moi.</p>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="window.location.href='level2.html'">Niveau suivant &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/level1.js"></script>
+</body>
+</html>

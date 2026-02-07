@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niveau 4 &mdash; La Soiree Secrete</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="game-page">
+
+  <header class="game-header">
+    <button class="back-btn" onclick="window.location.href='index.html'">&larr; Accueil</button>
+    <span class="level-indicator">Defi 4/5</span>
+    <span class="timer" id="timer">00:00</span>
+  </header>
+
+  <section class="game-intro">
+    <h1>La Soirée Secrète</h1>
+    <p>
+      Le dîner etait parfait, mais la soirée ne s'arrête pas là.<br>
+      Remporte une partie de Solitaire pour découvrir la suite&hellip;
+    </p>
+  </section>
+
+  <main class="game-content" id="game-area">
+
+    <!-- Barre d'outils -->
+    <div class="sol-toolbar" id="sol-toolbar">
+      <span class="sol-mode" id="mode-label">Tirage 3 cartes</span>
+      <span class="sol-stock-info" id="stock-info"></span>
+      <button class="btn-secondary btn-small" id="restart-btn">Nouvelle partie</button>
+    </div>
+
+    <!-- Plateau Solitaire -->
+    <div class="sol-board" id="sol-board">
+      <!-- Rangee du haut : stock, waste, vide, 4 fondations -->
+      <div class="sol-top-row">
+        <div class="sol-pile sol-stock" id="stock"></div>
+        <div class="sol-pile sol-waste" id="waste"></div>
+        <div class="sol-spacer"></div>
+        <div class="sol-pile sol-foundation" id="found-0" data-found="0"></div>
+        <div class="sol-pile sol-foundation" id="found-1" data-found="1"></div>
+        <div class="sol-pile sol-foundation" id="found-2" data-found="2"></div>
+        <div class="sol-pile sol-foundation" id="found-3" data-found="3"></div>
+      </div>
+      <!-- Tableau : 7 colonnes -->
+      <div class="sol-tableau">
+        <div class="sol-column" id="col-0" data-col="0"></div>
+        <div class="sol-column" id="col-1" data-col="1"></div>
+        <div class="sol-column" id="col-2" data-col="2"></div>
+        <div class="sol-column" id="col-3" data-col="3"></div>
+        <div class="sol-column" id="col-4" data-col="4"></div>
+        <div class="sol-column" id="col-5" data-col="5"></div>
+        <div class="sol-column" id="col-6" data-col="6"></div>
+      </div>
+    </div>
+
+    <p class="sol-hint-text">Clique sur la pioche, puis déplace les cartes</p>
+
+    <!-- Message game over -->
+    <div class="game-message" id="game-message" style="display:none;">
+      <p id="message-text"></p>
+      <button class="btn-primary" id="message-btn">Nouvelle partie</button>
+    </div>
+
+    <!-- Proposition mode facile -->
+    <div class="sol-easy-offer" id="easy-offer" style="display:none;">
+      <p>Si c'est trop dur (titre). Passe en <strong>Tirage 1 carte</strong> pour un peu plus de souplesse.</p>
+      <div class="sol-easy-actions">
+        <button class="btn-primary btn-small" id="easy-yes">Passer en Tirage 1</button>
+        <button class="btn-secondary btn-small" id="easy-no">Non merci</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal victoire -->
+  <div class="modal-overlay" id="victory-modal">
+    <div class="modal-content">
+      <h2>Troisième surprise</h2>
+      <p>Partie gagnée, bravo. Ca devrait t'intéresser.</p>
+      <hr class="divider">
+      <div class="theatre-content">
+        <div class="theatre-text">
+          <div class="info-block">
+            <p><strong>LE SPLENDID</strong></p>
+            <p style="margin-top:0.5rem;"><em>Le Procès d'une Vie</em></p>
+            <p>de Barbara Lamballais et Karina Testa</p>
+            <p style="margin-top:0.6rem;">&#x1F4CD; Paris</p>
+            <p>&#x1F558; 21h00</p>
+          </div>
+          <p class="flirty-text">Il faut venir 30min plus tôt pour retirer les billets&hellip;<br>C'est pour ça qu'on a mangé aussi tôt</p>
+        </div>
+        <img src="assets/images/LE-PROCES-DUNE-VIE_LE-SPLENDID_BD.jpg" alt="Affiche Le Procès d'une Vie" class="theatre-poster">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="window.location.href='level5.html'">Dernier niveau &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/level4.js"></script>
+</body>
+</html>

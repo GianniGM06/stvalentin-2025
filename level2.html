@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niveau 2 &mdash; L'Apres-midi Mysterieux</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="game-page">
+
+  <header class="game-header">
+    <button class="back-btn" onclick="window.location.href='index.html'">&larr; Accueil</button>
+    <span class="level-indicator">Defi 2/5</span>
+    <span class="timer" id="timer">00:00</span>
+  </header>
+
+  <section class="game-intro">
+    <h1>L'Après-midi Mystérieux</h1>
+    <p>
+      Apres l'Escape Game, quatre chemins s'offrent a nous.<br>
+      Démine ce terrain pour les decouvrir&hellip;<br>
+      A toi de choisir la suite.
+    </p>
+  </section>
+
+  <main class="game-content" id="game-area">
+
+    <!-- Stats -->
+    <div class="mine-stats" id="mine-stats">
+      <span class="mine-counter" id="mine-counter">&nbsp;</span>
+      <button class="btn-secondary btn-small" id="restart-btn">Recommencer</button>
+    </div>
+
+    <!-- Grille demineur -->
+    <div class="mine-grid" id="mine-grid"></div>
+    <p class="mine-hint">Clic droit ou appui long = drapeau</p>
+
+    <!-- Message game over -->
+    <div class="game-message" id="game-message" style="display:none;">
+      <p id="message-text"></p>
+      <button class="btn-primary" id="message-btn">Recommencer</button>
+    </div>
+
+    <!-- Options (apres victoire) -->
+    <div id="options-section" class="options-section" style="display:none;">
+      <div class="step-text">
+        <h2>Quatre chemins pour cet apres-midi&hellip;</h2>
+        <p>Choisis celui qui te tente, ou passe directement a la suite.</p>
+      </div>
+
+      <div class="options-grid">
+        <div class="option-tile" data-option="expositions">
+          <div class="option-icon">🎨</div>
+          <div class="option-title">Expositions</div>
+          <div class="option-subtitle">Culture &amp; Beauté</div>
+        </div>
+        <div class="option-tile" data-option="bar">
+          <div class="option-icon">🎲</div>
+          <div class="option-title">Bar à Jeux</div>
+          <div class="option-subtitle">Défis &amp; <s>Rage</s> Rires</div>
+        </div>
+        <div class="option-tile" data-option="cinema">
+          <div class="option-icon">🎬</div>
+          <div class="option-title">Cinéma</div>
+          <div class="option-subtitle">Douceur &amp; Pop-corn</div>
+        </div>
+        <div class="option-tile" data-option="cocooning">
+          <div class="option-icon">🏠</div>
+          <div class="option-title">Cocooning</div>
+          <div class="option-subtitle">Calme &amp; Complicité</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:1.5rem;">
+        <button class="btn-primary" onclick="window.location.href='level3.html'">Niveau suivant &rarr;</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ====== MODALS OPTIONS ====== -->
+
+  <!-- Expositions -->
+  <div class="modal-overlay" id="modal-expositions">
+    <div class="modal-content" style="text-align:left;">
+      <h2 style="text-align:center;">Trois expositions, trois univers</h2>
+      <p style="text-align:center; font-family: var(--font-titre); font-style:italic; color: var(--vert-fonce); font-size:1.1rem;">Choisis celle qui t'inspire.</p>
+      <hr class="divider">
+
+      <div class="expo-item">
+        <div class="expo-text">
+          <h4>Tisser, Broder, Sublimer</h4>
+          <p>📍 Musée Galliera</p>
+          <p><a href="https://www.offi.fr/expositions-musees/musee-galliera-2366/tisser-broder-sublimer-103785.html" target="_blank" rel="noopener">Voir sur offi.fr</a></p>
+          <p class="expo-flirty">L'art du textile à travers les siècles. Raffiné, comme toi...</p>
+        </div>
+        <img src="assets/images/Tisser_broder_sublimer.jpg" alt="Affiche Tisser, Broder, Sublimer" class="expo-poster">
+      </div>
+
+      <div class="expo-item">
+        <div class="expo-text">
+          <h4>Joyaux Dynastiques</h4>
+          <p>📍 Hôtel de la Marine</p>
+          <p><a href="https://www.offi.fr/expositions-musees/hotel-de-la-marine-6947/joyaux-dynastiques-103751.html" target="_blank" rel="noopener">Voir sur offi.fr</a></p>
+          <p class="expo-flirty">Il faudra faire attention a ce qu'ils ne nous prennent pas pour des voleurs à essayer de partir avec un bijou comme toi...</p>
+        </div>
+        <img src="assets/images/Joyaux_dynastiques.jpg" alt="Affiche Joyaux Dynastiques" class="expo-poster">
+      </div>
+
+      <div class="expo-item">
+        <div class="expo-text">
+          <h4>Manga, Tout un Art</h4>
+          <p>📍 Musée Guimet</p>
+          <p><a href="https://www.offi.fr/expositions-musees/musee-guimet-2426/manga-tout-un-art-102716.html" target="_blank" rel="noopener">Voir sur offi.fr</a></p>
+          <p class="expo-flirty">Pour la passionnée de sushis (oui c'est limite).</p>
+        </div>
+        <img src="assets/images/Manga.jpg" alt="Affiche Manga, Tout un Art" class="expo-poster">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary choice-btn" data-choice="expositions">C'est mon choix</button>
+        <button class="btn-secondary modal-back-btn">Retour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bar a jeux -->
+  <div class="modal-overlay" id="modal-bar">
+    <div class="modal-content">
+      <h2>La Dame de Coeur</h2>
+      <p>Des centaines de jeux, un bon chocolat, et un bon cookie&hellip;</p>
+      <hr class="divider">
+      <div class="info-block">
+        <p><strong>Bar La Dame de Coeur</strong></p>
+        <p style="margin-top:0.5rem;">📍 Paris 15eme</p>
+        <p style="margin-top:0.4rem;">
+          <a href="https://www.barladamedecoeur.fr" target="_blank" rel="noopener">barladamedecoeur.fr</a>
+        </p>
+      </div>
+      <p class="flirty-text">Tu me battras surement pas. Mais c'est OK&hellip;</p>
+      <div class="modal-actions">
+        <button class="btn-primary choice-btn" data-choice="bar">J'adore l'idee</button>
+        <button class="btn-secondary modal-back-btn">Retour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cinema -->
+  <div class="modal-overlay" id="modal-cinema">
+    <div class="modal-content">
+      <h2>Petite séance tranquille</h2>
+      <p>Manger des pop-corn PENDANT le film...<br>
+      Tout ce que tu aimes</p>
+      <hr class="divider">
+      <div class="cinema-content">
+        <div class="cinema-text">
+          <div class="info-block">
+            <p><strong>La Grazia</strong></p>
+            <p style="margin-top:0.4rem;">
+              <a href="https://www.offi.fr/cinema/evenement/la-grazia-104557.html" target="_blank" rel="noopener">Voir sur offi.fr</a>
+            </p>
+          </div>
+          <p class="flirty-text">En espérant que ca sera mieux que Sirat.</p>
+        </div>
+        <img src="assets/images/La_Grazia.jpg" alt="Affiche La Grazia" class="cinema-poster">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary choice-btn" data-choice="cinema">On y va</button>
+        <button class="btn-secondary modal-back-btn">Retour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cocooning -->
+  <div class="modal-overlay" id="modal-cocooning">
+    <div class="modal-content">
+      <h2>Ou alors&hellip; on rentre</h2>
+      <p>Canape, couverture, et le monde peut attendre.</p>
+      <hr class="divider">
+      <div class="info-block">
+        <p>🛋️ Un moment rien qu'a nous</p>
+        <p style="margin-top:0.5rem;">Recharger les batteries avant la suite de la soiree.</p>
+      </div>
+      <p class="flirty-text">Après je crois qu'il y a aussi un jeu de dés à l'appart&hellip;</p>
+      <div class="modal-actions">
+        <button class="btn-primary choice-btn" data-choice="cocooning">Tentant&hellip;</button>
+        <button class="btn-secondary modal-back-btn">Retour</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/level2.js"></script>
+</body>
+</html>

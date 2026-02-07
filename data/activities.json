@@ -1,0 +1,85 @@
+{
+  "level1": {
+    "title": "Escape Game Rashomon",
+    "subtitle": "Le Crime",
+    "address": "26 Rue Breguet, 75011 Paris",
+    "time": "13h00",
+    "url": "https://www.rashomon-escape.com",
+    "description": "Prepare-toi a resoudre un crime... avec moi."
+  },
+  "level2": {
+    "options": [
+      {
+        "id": "expositions",
+        "icon": "🎨",
+        "title": "Expositions",
+        "subtitle": "Culture & Beaute",
+        "items": [
+          {
+            "name": "Tisser, Broder, Sublimer",
+            "venue": "Musee Galliera",
+            "url": "https://www.offi.fr/expositions-musees/musee-galliera-2366/tisser-broder-sublimer-103785.html",
+            "flirty": "L'art de la mode a travers les siecles... Comme toi : intemporel et elegant."
+          },
+          {
+            "name": "Joyaux Dynastiques",
+            "venue": "Hotel de la Marine",
+            "url": "https://www.offi.fr/expositions-musees/hotel-de-la-marine-6947/joyaux-dynastiques-103751.html",
+            "flirty": "Des tresors royaux qui brillent... Mais aucun autant que tes yeux."
+          },
+          {
+            "name": "Manga, Tout un Art",
+            "venue": "Musee Guimet",
+            "url": "https://www.offi.fr/expositions-musees/musee-guimet-2426/manga-tout-un-art-102716.html",
+            "flirty": "Plongee dans l'univers manga... Pour la passionnee que tu es."
+          }
+        ]
+      },
+      {
+        "id": "bar-jeux",
+        "icon": "🎲",
+        "title": "Bar a Jeux",
+        "subtitle": "Defis & Rires",
+        "venue": "La Dame de Coeur",
+        "area": "Paris 15eme",
+        "url": "https://www.barladamedecoeur.fr",
+        "flirty": "Tu me battras peut-etre aux jeux de societe, mais je garde un atout dans ma manche pour plus tard..."
+      },
+      {
+        "id": "cinema",
+        "icon": "🎬",
+        "title": "Cinema",
+        "subtitle": "Douceur & Pop-corn",
+        "movie": "La Grazia",
+        "url": "https://www.offi.fr/cinema/evenement/la-grazia-104557.html",
+        "flirty": "Un moment doux, juste nous deux... Ta main dans la mienne, du pop-corn, et peut-etre quelques chuchotements..."
+      },
+      {
+        "id": "cocooning",
+        "icon": "🏠",
+        "title": "Retour a l'appart",
+        "subtitle": "Cocooning & Calins",
+        "flirty": "Parce que parfois, le meilleur endroit c'est la ou on est ensemble..."
+      }
+    ]
+  },
+  "level3": {
+    "title": "Chez Soyonne",
+    "address": "Paris",
+    "time": "19h00",
+    "url": "https://chez-soyonne.eatbu.com/?lang=fr",
+    "description": "Un diner aux chandelles. Bonne cuisine, bonne compagnie..."
+  },
+  "level4": {
+    "title": "Le Splendid",
+    "show": "Le Proces d'une Vie",
+    "author": "Barbara Lamballais et Karina Testa",
+    "address": "Paris",
+    "time": "21h00",
+    "description": "Une piece intense, emouvante... Pour clore cette journee sur une note profonde et memorable."
+  },
+  "level5": {
+    "hint": "AU FOND DU PLACARD A JEUX",
+    "description": "Va chercher... Quelque chose t'attend la-bas, cache depuis le debut."
+  }
+}
